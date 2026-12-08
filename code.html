@@ -191,6 +191,182 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      overflow-x: hidden;
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      background: #07090d;
+      transition: opacity 450ms ease, visibility 450ms ease;
+    }
+    .auth-overlay.is-open { visibility: visible; opacity: 1; }
+    .auth-backdrop {
+      position: absolute;
+      inset: -3%;
+      background: url("https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2400&q=85") center 48% / cover no-repeat;
+      animation: authSlowZoom 24s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+    .auth-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(5, 8, 13, .82), rgba(5, 8, 13, .45) 52%, rgba(5, 8, 13, .78));
+    }
+    @keyframes authSlowZoom {
+      from { transform: scale(1.02) translate3d(var(--auth-x, 0px), var(--auth-y, 0px), 0); }
+      to { transform: scale(1.12) translate3d(calc(var(--auth-x, 0px) - 1%), calc(var(--auth-y, 0px) + 1%), 0); }
+    }
+    .auth-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, 100%);
+      min-height: 100vh;
+      margin: auto;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr minmax(340px, 440px);
+      align-items: center;
+      gap: clamp(36px, 8vw, 110px);
+    }
+    .auth-showcase { color: #fff; max-width: 470px; }
+    .auth-card {
+      padding: clamp(26px, 4vw, 40px);
+      color: #f7f9fc;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 18px;
+      background: rgba(13, 17, 24, .72);
+      box-shadow: 0 24px 90px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      animation: authCardEnter 550ms cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes authCardEnter {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .auth-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 2;
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      background: rgba(10,13,18,.4);
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .auth-close:hover { background: #1c69d4; transform: rotate(90deg); }
+    .auth-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 5px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.07);
+    }
+    .auth-mode-switch button {
+      min-height: 42px;
+      border-radius: 6px;
+      color: #aab4c2;
+      font: 600 13px "Instrument Sans", sans-serif;
+      transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .auth-mode-switch button[aria-selected="true"] {
+      color: #fff;
+      background: rgba(28,105,212,.82);
+      box-shadow: 0 3px 14px rgba(28,105,212,.28);
+    }
+    .auth-field { position: relative; }
+    .auth-field input {
+      width: 100%;
+      height: 58px;
+      padding: 23px 48px 9px 14px;
+      outline: none;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 7px;
+      color: #fff;
+      background: rgba(255,255,255,.045);
+      font: 400 14px "Instrument Sans", sans-serif;
+      transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+    .auth-field input:focus {
+      border-color: #4a9cff;
+      background: rgba(255,255,255,.075);
+      box-shadow: 0 0 0 3px rgba(28,105,212,.17);
+    }
+    .auth-field label {
+      position: absolute;
+      top: 19px;
+      left: 14px;
+      color: #98a2b1;
+      font: 400 14px "Instrument Sans", sans-serif;
+      pointer-events: none;
+      transform-origin: left center;
+      transition: top 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .auth-field input:focus + label,
+    .auth-field input:not(:placeholder-shown) + label {
+      top: 8px;
+      color: #83b9ff;
+      transform: scale(.78);
+    }
+    .auth-field input[aria-invalid="true"] { border-color: #ff7b83; }
+    .auth-field-error { min-height: 16px; color: #ff9a9f; font: 400 11px "Instrument Sans", sans-serif; }
+    .auth-password-toggle {
+      position: absolute;
+      top: 11px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      color: #aab4c2;
+      border-radius: 5px;
+    }
+    .auth-password-toggle:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .auth-primary {
+      min-height: 50px;
+      color: #fff;
+      border: 1px solid rgba(115,177,255,.45);
+      border-radius: 7px;
+      background: linear-gradient(105deg, #1555a9, #1c69d4 60%, #2787ff);
+      box-shadow: 0 8px 26px rgba(28,105,212,.28);
+      font: 700 14px "Instrument Sans", sans-serif;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+    .auth-primary:hover { transform: translateY(-2px); filter: brightness(1.12); box-shadow: 0 12px 32px rgba(28,105,212,.48); }
+    .auth-primary:disabled { cursor: wait; opacity: .8; transform: none; }
+    .auth-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: authSpin .7s linear infinite;
+    }
+    @keyframes authSpin { to { transform: rotate(360deg); } }
+    .auth-strength-track { height: 4px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.12); }
+    .auth-strength-fill { width: 0; height: 100%; border-radius: inherit; transition: width 180ms ease, background 180ms ease; }
+    .auth-form-view { animation: fadeSlideUp 260ms ease both; }
+    .auth-helper-link { color: #8dbdff; transition: color 160ms ease; }
+    .auth-helper-link:hover { color: #fff; }
+    @media (max-width: 760px) {
+      .auth-shell { min-height: 100svh; grid-template-columns: 1fr; place-items: center; padding: 76px 18px 24px; }
+      .auth-showcase { display: none; }
+      .auth-card { width: min(100%, 440px); padding: 25px 22px; }
+      .auth-close { top: 16px; right: 16px; }
+      .auth-backdrop::after { background: rgba(5,8,13,.62); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .auth-backdrop, .auth-card { animation: none !important; }
+      .auth-overlay, .auth-primary, .auth-mode-switch button { transition: none !important; }
+    }
+
     #custom-cursor {
       pointer-events: none;
       position: fixed;
@@ -210,6 +386,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       height: 44px;
       background-color: rgba(28, 105, 212, 0.12);
     }
+    body.auth-open #custom-cursor { opacity: 0 !important; }
 
     @media (prefers-reduced-motion: reduce) {
       .hero-zoom-anim { animation: none !important; }
@@ -259,6 +436,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Utility Actions -->
       <div class="flex items-center gap-gutter-sm">
+        <button id="auth-open-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-sm border border-current/50 hover:border-current hover:bg-light-on-primary/10 font-label text-label-lg transition-colors" aria-haspopup="dialog">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">person</span>
+          <span>Sign in</span>
+        </button>
         <button id="nav-search-btn" type="button" aria-label="Search vehicle models" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-charcoal/20 dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
         </button>
@@ -669,6 +850,130 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" aria-live="polite" class="fixed top-24 right-6 z-50 flex flex-col gap-gutter-sm pointer-events-none"></div>
 
+  <!-- AUTHENTICATION EXPERIENCE -->
+  <section id="auth-overlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true">
+    <div class="auth-backdrop" aria-hidden="true"></div>
+    <button id="auth-close-btn" type="button" class="auth-close" aria-label="Close sign in">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <div class="auth-shell">
+      <div class="auth-showcase">
+        <div class="flex items-center gap-3 mb-8">
+          <svg width="42" height="42" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="white" stroke-width="1.5"></circle>
+            <circle cx="20" cy="20" r="12" stroke="white" stroke-width="1.2"></circle>
+            <path d="M20 8V20H8A12 12 0 0 1 20 8Z" fill="#1C69D4"></path>
+            <path d="M20 32V20H32A12 12 0 0 1 20 32Z" fill="#1C69D4"></path>
+          </svg>
+          <div>
+            <div class="font-display font-bold tracking-[.22em] text-sm">BMW</div>
+            <div class="font-label uppercase tracking-[.2em] text-[10px] text-silver">Dewan Motors</div>
+          </div>
+        </div>
+        <p class="font-label uppercase tracking-[.22em] text-xs text-blue-300 mb-4">The pleasure of driving</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold leading-tight mb-5">Your next journey<br>starts here.</h2>
+        <p class="font-body text-silver leading-relaxed">Sign in to keep your favourite BMW models close and make every next step feel effortless.</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <div>
+            <p class="font-label uppercase tracking-[.18em] text-[10px] text-blue-300 mb-2">Dewan Motors</p>
+            <h2 id="auth-title" class="font-display text-2xl font-semibold">Welcome back</h2>
+            <p id="auth-subtitle" class="font-body text-sm text-slate-400 mt-1">Sign in to your account</p>
+          </div>
+          <span class="material-symbols-outlined text-3xl text-blue-400" aria-hidden="true">motion_mode</span>
+        </div>
+
+        <div id="auth-mode-switch" class="auth-mode-switch mb-6" role="tablist" aria-label="Account access">
+          <button id="auth-login-tab" type="button" role="tab" aria-selected="true">Sign in</button>
+          <button id="auth-signup-tab" type="button" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="auth-login-form" class="auth-form-view flex flex-col gap-3" novalidate>
+          <div class="auth-field">
+            <input id="auth-login-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="auth-login-email-error">
+            <label for="auth-login-email">Email address</label>
+          </div>
+          <span id="auth-login-email-error" class="auth-field-error" role="alert"></span>
+          <div class="auth-field">
+            <input id="auth-login-password" name="password" type="password" autocomplete="current-password" placeholder=" " aria-describedby="auth-login-password-error">
+            <label for="auth-login-password">Password</label>
+            <button type="button" class="auth-password-toggle" data-password-toggle="auth-login-password" aria-label="Show password">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="auth-login-password-error" class="auth-field-error" role="alert"></span>
+          <div class="flex items-center justify-between gap-3 mt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input id="auth-remember" type="checkbox" class="rounded border-white/30 bg-white/10 text-accent focus:ring-accent">
+              Remember me
+            </label>
+            <button id="auth-forgot-link" type="button" class="auth-helper-link text-xs">Forgot password?</button>
+          </div>
+          <button type="submit" class="auth-primary mt-3 inline-flex w-full items-center justify-center gap-2">
+            <span class="auth-submit-label">Sign in</span>
+            <span class="auth-spinner hidden" aria-hidden="true"></span>
+          </button>
+          <p class="text-center text-[10px] leading-relaxed text-slate-500 mt-1">Demo interface only. Authentication is not connected to a service.</p>
+        </form>
+
+        <form id="auth-signup-form" class="auth-form-view hidden flex-col gap-2.5" novalidate>
+          <div class="auth-field">
+            <input id="auth-signup-name" name="name" type="text" autocomplete="name" placeholder=" " aria-describedby="auth-signup-name-error">
+            <label for="auth-signup-name">Full name</label>
+          </div>
+          <span id="auth-signup-name-error" class="auth-field-error" role="alert"></span>
+          <div class="auth-field">
+            <input id="auth-signup-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="auth-signup-email-error">
+            <label for="auth-signup-email">Email address</label>
+          </div>
+          <span id="auth-signup-email-error" class="auth-field-error" role="alert"></span>
+          <div class="auth-field">
+            <input id="auth-signup-password" name="password" type="password" autocomplete="new-password" placeholder=" " aria-describedby="auth-signup-password-error">
+            <label for="auth-signup-password">Create password</label>
+            <button type="button" class="auth-password-toggle" data-password-toggle="auth-signup-password" aria-label="Show password">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2 px-0.5">
+            <div class="auth-strength-track flex-1"><div id="auth-strength-fill" class="auth-strength-fill"></div></div>
+            <span id="auth-strength-label" class="w-16 text-right text-[10px] text-slate-400">Strength</span>
+          </div>
+          <span id="auth-signup-password-error" class="auth-field-error" role="alert"></span>
+          <div class="auth-field">
+            <input id="auth-signup-confirm" name="confirm-password" type="password" autocomplete="new-password" placeholder=" " aria-describedby="auth-signup-confirm-error">
+            <label for="auth-signup-confirm">Confirm password</label>
+            <button type="button" class="auth-password-toggle" data-password-toggle="auth-signup-confirm" aria-label="Show password">
+              <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="auth-signup-confirm-error" class="auth-field-error" role="alert"></span>
+          <button type="submit" class="auth-primary mt-1 inline-flex w-full items-center justify-center gap-2">
+            <span class="auth-submit-label">Create account</span>
+            <span class="auth-spinner hidden" aria-hidden="true"></span>
+          </button>
+          <p class="text-center text-[10px] leading-relaxed text-slate-500 mt-1">Demo interface only. Account creation is not connected to a service.</p>
+        </form>
+
+        <form id="auth-recovery-form" class="auth-form-view hidden flex-col gap-3" novalidate>
+          <p class="text-sm leading-relaxed text-slate-400 mb-1">Enter the email address associated with your account. We’ll show a confirmation here.</p>
+          <div class="auth-field">
+            <input id="auth-recovery-email" name="email" type="email" autocomplete="email" placeholder=" " aria-describedby="auth-recovery-email-error">
+            <label for="auth-recovery-email">Email address</label>
+          </div>
+          <span id="auth-recovery-email-error" class="auth-field-error" role="alert"></span>
+          <button type="submit" class="auth-primary mt-1 inline-flex w-full items-center justify-center gap-2">
+            <span class="auth-submit-label">Continue</span>
+            <span class="auth-spinner hidden" aria-hidden="true"></span>
+          </button>
+          <button id="auth-back-login" type="button" class="auth-helper-link text-sm py-2">Back to sign in</button>
+          <p class="text-center text-[10px] leading-relaxed text-slate-500">Password recovery is a demo and does not send an email.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- CAR DETAIL MODAL -->
   <dialog id="car-detail-modal" aria-labelledby="detail-modal-title" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-0 max-w-4xl w-[95vw] max-h-[921px] overflow-y-auto backdrop:bg-charcoal/80" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
     <div class="sticky top-0 z-10 flex items-center justify-between p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
@@ -767,6 +1072,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="#discover" class="mobile-nav-link font-headline text-title-lg py-2 border-b border-light-outline-variant dark:border-dark-outline-variant">Discover</a>
       <a href="#about" class="mobile-nav-link font-headline text-title-lg py-2 border-b border-light-outline-variant dark:border-dark-outline-variant">About</a>
       <a href="#contact" class="mobile-nav-link font-headline text-title-lg py-2">Contact</a>
+      <button id="mobile-auth-open-btn" type="button" class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm bg-accent text-light-on-primary font-label text-label-lg">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+        Sign in / Create account
+      </button>
     </nav>
   </dialog>
 
@@ -1350,6 +1659,226 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       backTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Authentication overlay (demo-only; no credentials are stored or transmitted).
+      var authOverlay = document.getElementById('auth-overlay');
+      var authOpenBtn = document.getElementById('auth-open-btn');
+      var authCloseBtn = document.getElementById('auth-close-btn');
+      var authModeSwitch = document.getElementById('auth-mode-switch');
+      var authLoginForm = document.getElementById('auth-login-form');
+      var authSignupForm = document.getElementById('auth-signup-form');
+      var authRecoveryForm = document.getElementById('auth-recovery-form');
+      var authTitle = document.getElementById('auth-title');
+      var authSubtitle = document.getElementById('auth-subtitle');
+      var authLastFocus = null;
+      var authEmailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var authRememberEmail = null;
+      try { authRememberEmail = localStorage.getItem('bmw_remembered_email'); } catch (e) {
+        showToast('Remembered sign-in details are unavailable in this browser.');
+      }
+      if (authRememberEmail) {
+        document.getElementById('auth-login-email').value = authRememberEmail;
+        document.getElementById('auth-remember').checked = true;
+      }
+
+      function openAuth() {
+        authLastFocus = document.activeElement;
+        authOverlay.classList.add('is-open');
+        document.body.classList.add('auth-open');
+        authOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(function () { document.getElementById('auth-login-email').focus(); }, 120);
+      }
+      function closeAuth() {
+        authOverlay.classList.remove('is-open');
+        document.body.classList.remove('auth-open');
+        authOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (authLastFocus && typeof authLastFocus.focus === 'function') authLastFocus.focus();
+      }
+      function clearAuthErrors(form) {
+        form.querySelectorAll('.auth-field-error').forEach(function (error) { error.textContent = ''; });
+        form.querySelectorAll('[aria-invalid="true"]').forEach(function (input) { input.removeAttribute('aria-invalid'); });
+      }
+      function setAuthError(inputId, message) {
+        var input = document.getElementById(inputId);
+        input.setAttribute('aria-invalid', 'true');
+        document.getElementById(inputId + '-error').textContent = message;
+      }
+      function showAuthForm(mode) {
+        var forms = [authLoginForm, authSignupForm, authRecoveryForm];
+        forms.forEach(function (form) {
+          form.classList.add('hidden');
+          form.classList.remove('flex');
+          clearAuthErrors(form);
+        });
+        authModeSwitch.classList.toggle('hidden', mode === 'recovery');
+        if (mode === 'signup') {
+          authSignupForm.classList.remove('hidden');
+          authSignupForm.classList.add('flex');
+          authTitle.textContent = 'Create your account';
+          authSubtitle.textContent = 'A more personal BMW experience';
+          document.getElementById('auth-login-tab').setAttribute('aria-selected', 'false');
+          document.getElementById('auth-signup-tab').setAttribute('aria-selected', 'true');
+          window.setTimeout(function () { document.getElementById('auth-signup-name').focus(); }, 80);
+        } else if (mode === 'recovery') {
+          authRecoveryForm.classList.remove('hidden');
+          authRecoveryForm.classList.add('flex');
+          authTitle.textContent = 'Reset your password';
+          authSubtitle.textContent = 'We’ll help you get back on the road';
+          document.getElementById('auth-recovery-email').value = document.getElementById('auth-login-email').value;
+          window.setTimeout(function () { document.getElementById('auth-recovery-email').focus(); }, 80);
+        } else {
+          authLoginForm.classList.remove('hidden');
+          authLoginForm.classList.add('flex');
+          authTitle.textContent = 'Welcome back';
+          authSubtitle.textContent = 'Sign in to your account';
+          document.getElementById('auth-login-tab').setAttribute('aria-selected', 'true');
+          document.getElementById('auth-signup-tab').setAttribute('aria-selected', 'false');
+          window.setTimeout(function () { document.getElementById('auth-login-email').focus(); }, 80);
+        }
+      }
+      function submitAuthDemo(form, message, done) {
+        var submitButton = form.querySelector('button[type="submit"]');
+        var label = submitButton.querySelector('.auth-submit-label');
+        var spinner = submitButton.querySelector('.auth-spinner');
+        var defaultLabel = label.textContent;
+        submitButton.disabled = true;
+        label.textContent = 'Please wait';
+        spinner.classList.remove('hidden');
+        window.setTimeout(function () {
+          submitButton.disabled = false;
+          label.textContent = defaultLabel;
+          spinner.classList.add('hidden');
+          showToast(message);
+          if (done) done();
+        }, 850);
+      }
+      function updatePasswordStrength() {
+        var password = document.getElementById('auth-signup-password').value;
+        var checks = [
+          password.length >= 8,
+          /[a-z]/.test(password),
+          /[A-Z]/.test(password),
+          /\d/.test(password)
+        ];
+        var score = checks.filter(Boolean).length;
+        var fill = document.getElementById('auth-strength-fill');
+        var label = document.getElementById('auth-strength-label');
+        var levels = [
+          { text: 'Weak', color: '#fb7185' },
+          { text: 'Fair', color: '#f59e0b' },
+          { text: 'Good', color: '#38bdf8' },
+          { text: 'Strong', color: '#34d399' }
+        ];
+        fill.style.width = (score * 25) + '%';
+        fill.style.backgroundColor = score ? levels[score - 1].color : 'transparent';
+        label.textContent = password ? levels[Math.max(0, score - 1)].text : 'Strength';
+        label.style.color = password && score ? levels[score - 1].color : '';
+        return score;
+      }
+
+      authOpenBtn.addEventListener('click', openAuth);
+      document.getElementById('mobile-auth-open-btn').addEventListener('click', function () {
+        mobileDrawer.close();
+        openAuth();
+        authLastFocus = document.getElementById('mobile-menu-open-btn');
+      });
+      authCloseBtn.addEventListener('click', closeAuth);
+      document.querySelector('.auth-backdrop').addEventListener('click', closeAuth);
+      document.getElementById('auth-login-tab').addEventListener('click', function () { showAuthForm('login'); });
+      document.getElementById('auth-signup-tab').addEventListener('click', function () { showAuthForm('signup'); });
+      document.getElementById('auth-forgot-link').addEventListener('click', function () { showAuthForm('recovery'); });
+      document.getElementById('auth-back-login').addEventListener('click', function () { showAuthForm('login'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && authOverlay.classList.contains('is-open')) closeAuth();
+      });
+      authOverlay.addEventListener('mousemove', function (e) {
+        if (prefersReduced) return;
+        var x = (e.clientX / window.innerWidth - .5) * -10;
+        var y = (e.clientY / window.innerHeight - .5) * -10;
+        authOverlay.querySelector('.auth-backdrop').style.setProperty('--auth-x', x + 'px');
+        authOverlay.querySelector('.auth-backdrop').style.setProperty('--auth-y', y + 'px');
+      });
+
+      document.querySelectorAll('[data-password-toggle]').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          var input = document.getElementById(toggle.getAttribute('data-password-toggle'));
+          var reveal = input.type === 'password';
+          input.type = reveal ? 'text' : 'password';
+          toggle.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+          toggle.querySelector('.material-symbols-outlined').textContent = reveal ? 'visibility_off' : 'visibility';
+          input.focus();
+        });
+      });
+      document.getElementById('auth-signup-password').addEventListener('input', updatePasswordStrength);
+
+      authLoginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAuthErrors(authLoginForm);
+        var email = document.getElementById('auth-login-email');
+        var password = document.getElementById('auth-login-password');
+        var valid = true;
+        if (!authEmailPattern.test(email.value.trim())) {
+          setAuthError(email.id, 'Enter a valid email address.');
+          valid = false;
+        }
+        if (password.value.length < 8) {
+          setAuthError(password.id, 'Password must be at least 8 characters.');
+          valid = false;
+        }
+        if (!valid) return;
+        try {
+          if (document.getElementById('auth-remember').checked) localStorage.setItem('bmw_remembered_email', email.value.trim());
+          else localStorage.removeItem('bmw_remembered_email');
+        } catch (e) {
+          showToast('Could not save your email preference in this browser.');
+        }
+        submitAuthDemo(authLoginForm, 'Demo sign-in complete. Connect an authentication service to enable real accounts.', function () {
+          password.value = '';
+          closeAuth();
+        });
+      });
+
+      authSignupForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAuthErrors(authSignupForm);
+        var name = document.getElementById('auth-signup-name');
+        var email = document.getElementById('auth-signup-email');
+        var password = document.getElementById('auth-signup-password');
+        var confirm = document.getElementById('auth-signup-confirm');
+        var valid = true;
+        if (!name.value.trim()) { setAuthError(name.id, 'Enter your name.'); valid = false; }
+        if (!authEmailPattern.test(email.value.trim())) { setAuthError(email.id, 'Enter a valid email address.'); valid = false; }
+        if (updatePasswordStrength() < 3) {
+          setAuthError(password.id, 'Use 8+ characters with uppercase, lowercase and a number.');
+          valid = false;
+        }
+        if (confirm.value !== password.value || !confirm.value) {
+          setAuthError(confirm.id, 'Your passwords do not match.');
+          valid = false;
+        }
+        if (!valid) return;
+        submitAuthDemo(authSignupForm, 'Demo account details accepted. Connect an authentication service to create your account.', function () {
+          authSignupForm.reset();
+          updatePasswordStrength();
+          showAuthForm('login');
+        });
+      });
+
+      authRecoveryForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAuthErrors(authRecoveryForm);
+        var email = document.getElementById('auth-recovery-email');
+        if (!authEmailPattern.test(email.value.trim())) {
+          setAuthError(email.id, 'Enter a valid email address.');
+          return;
+        }
+        submitAuthDemo(authRecoveryForm, 'Demo recovery request received. No email was sent because recovery is not connected.', function () {
+          document.getElementById('auth-login-email').value = email.value.trim();
+          showAuthForm('login');
+        });
       });
 
       // Scroll Reveal Observer
